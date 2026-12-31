@@ -2,6 +2,8 @@
 
 A starter for Rust web services with Axum, Tokio, SQLx, and PostgreSQL. The project uses Rust 1.101.0, Rust edition 2024, and Axum 0.8.9.
 
+[Read the hexagonal architecture guide](HEXAGONAL.md) to trace a request, add a feature, or remove the Players example.
+
 ## Run with Docker Compose
 
 From the project directory, start the app and PostgreSQL:
@@ -39,6 +41,7 @@ The POST response contains the player's UUID as a JSON string. Use that UUID in 
 
 ```sh
 cargo fmt --check
+cargo check --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 ```
