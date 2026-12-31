@@ -1,13 +1,13 @@
-FROM rust:1.75-bullseye as builder
+FROM rust:1.101.0-trixie AS builder
 
 WORKDIR /usr/src/time_to_rust
 COPY . .
 
-RUN cargo build --release
+RUN cargo build --release --locked
 
-FROM gcr.io/distroless/cc-debian11
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /usr/src/time_to_rust/target/release/time_to_rust /usr/local/bin/time_to_rust
 EXPOSE 8080
 
-CMD ["time_to_rust"]
+CMD ["/usr/local/bin/time_to_rust"]

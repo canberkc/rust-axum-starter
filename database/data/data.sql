@@ -7,6 +7,3 @@ create table player
     team        varchar(255),
     nationality varchar(255)
 );
-
-alter table public.player
-    owner to test;
