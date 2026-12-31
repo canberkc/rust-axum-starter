@@ -1,10 +1,10 @@
 use serde::{Deserialize, Serialize};
-use sqlx::{Pool, Postgres};
+use sqlx::PgPool;
 use uuid::Uuid;
 
 #[derive(Clone, Debug)]
 pub struct AppState {
-    pub pool: Pool<Postgres>,
+    pub pool: PgPool,
 }
 #[derive(Serialize, Deserialize, Debug, sqlx::FromRow)]
 pub struct Player {

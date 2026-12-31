@@ -2,15 +2,13 @@ use crate::domain::models::Player;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-pub async fn list_players(pool: &PgPool) -> anyhow::Result<Vec<Player>> {
-    let players: Vec<Player> = sqlx::query_as("SELECT * FROM player")
+pub async fn list_players(pool: &PgPool) -> Result<Vec<Player>, sqlx::Error> {
+    sqlx::query_as("SELECT id, name, lastname, team, nationality FROM player")
         .fetch_all(pool)
-        .await?;
-
-    Ok(players)
+        .await
 }
 
-pub async fn insert_player(pool: &PgPool, player: Player) -> anyhow::Result<Uuid> {
+pub async fn insert_player(pool: &PgPool, player: Player) -> Result<Uuid, sqlx::Error> {
     sqlx::query(
         "INSERT INTO player (id, name, lastname, team, nationality) VALUES ($1, $2, $3,$4, $5)",
     )
@@ -25,12 +23,11 @@ pub async fn insert_player(pool: &PgPool, player: Player) -> anyhow::Result<Uuid
     Ok(player.id)
 }
 
-pub async fn delete_player(pool: &PgPool, id: Uuid) -> anyhow::Result<u64> {
-    let affected_rows = sqlx::query("DELETE from player where id = $1")
+pub async fn delete_player(pool: &PgPool, id: Uuid) -> Result<u64, sqlx::Error> {
+    let affected_rows = sqlx::query("DELETE FROM player WHERE id = $1")
         .bind(id)
         .execute(pool)
-        .await
-        .unwrap()
+        .await?
         .rows_affected();
 
     Ok(affected_rows)
